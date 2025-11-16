@@ -1,0 +1,119 @@
+<view class="container">
+  <view class="form">
+    <!-- 选择服务 -->
+    <view class="form-item" bindtap="selectService">
+      <text class="label">选择服务</text>
+      <view class="value">
+        <text class="{{selectedService ? '' : 'placeholder'}}">
+          {{selectedService ? selectedService.name : '请选择服务项目'}}
+        </text>
+        <image src="/images/arrow-right.png" class="arrow"></image>
+      </view>
+    </view>
+
+    <!-- 选择员工 -->
+    <view class="form-item" bindtap="selectEmployee" wx:if="{{selectedService}}">
+      <text class="label">选择技师</text>
+      <view class="value">
+        <text class="{{selectedEmployee ? '' : 'placeholder'}}">
+          {{selectedEmployee ? selectedEmployee.name : '任意技师'}}
+        </text>
+        <image src="/images/arrow-right.png" class="arrow"></image>
+      </view>
+    </view>
+
+    <!-- 选择日期 -->
+    <view class="form-item" wx:if="{{selectedService}}">
+      <text class="label">预约日期</text>
+      <picker mode="date" value="{{date}}" start="{{today}}" bindchange="onDateChange">
+        <view class="value">
+          <text>{{date}}</text>
+          <image src="/images/arrow-right.png" class="arrow"></image>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 选择时间 -->
+    <view class="form-item" wx:if="{{selectedService && date}}">
+      <text class="label">预约时间</text>
+      <view class="value" bindtap="selectTime">
+        <text class="{{selectedTime ? '' : 'placeholder'}}">
+          {{selectedTime || '请选择时间'}}
+        </text>
+        <image src="/images/arrow-right.png" class="arrow"></image>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item textarea-item" wx:if="{{selectedService}}">
+      <text class="label">备注</text>
+      <textarea
+        class="textarea"
+        placeholder="请输入备注信息"
+        value="{{note}}"
+        bindinput="onNoteInput"
+        maxlength="200"
+      ></textarea>
+    </view>
+
+    <!-- 服务信息 -->
+    <view class="service-summary" wx:if="{{selectedService}}">
+      <view class="summary-item">
+        <text class="label">服务时长</text>
+        <text class="value">{{selectedService.duration}}分钟</text>
+      </view>
+      <view class="summary-item">
+        <text class="label">服务价格</text>
+        <text class="value price">¥{{selectedService.price}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="footer">
+    <button class="submit-btn" bindtap="submit" disabled="{{!canSubmit}}">
+      确认预约
+    </button>
+  </view>
+
+  <!-- 服务选择弹窗 -->
+  <view class="modal" wx:if="{{showServiceModal}}" bindtap="closeServiceModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-title">选择服务</view>
+      <scroll-view class="service-list" scroll-y>
+        <view
+          class="service-option {{selectedService && selectedService.id === item.id ? 'active' : ''}}"
+          wx:for="{{services}}"
+          wx:key="id"
+          bindtap="onServiceSelect"
+          data-service="{{item}}"
+        >
+          <view class="service-name">{{item.name}}</view>
+          <view class="service-info-row">
+            <text class="price">¥{{item.price}}</text>
+            <text class="duration">{{item.duration}}分钟</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 时间选择弹窗 -->
+  <view class="modal" wx:if="{{showTimeModal}}" bindtap="closeTimeModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-title">选择时间</view>
+      <scroll-view class="time-list" scroll-y>
+        <view
+          class="time-option {{item.available ? '' : 'disabled'}} {{selectedTime === item.start_time ? 'active' : ''}}"
+          wx:for="{{timeSlots}}"
+          wx:key="start_time"
+          bindtap="onTimeSelect"
+          data-time="{{item.start_time}}"
+          data-available="{{item.available}}"
+        >
+          {{item.start_time}}
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

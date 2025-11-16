@@ -1,0 +1,200 @@
+.container {
+  padding-bottom: 40rpx;
+  background: #F5F5F5;
+}
+
+/* 轮播图 */
+.banner {
+  width: 100%;
+  height: 400rpx;
+}
+
+.banner image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 快捷功能 */
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 40rpx 30rpx;
+  background: #FFF;
+  margin-bottom: 20rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-item image {
+  width: 100rpx;
+  height: 100rpx;
+  margin-bottom: 10rpx;
+}
+
+.action-item text {
+  font-size: 24rpx;
+  color: #333;
+}
+
+/* 区块 */
+.section {
+  background: #FFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.section-title .title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-title .more {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 服务列表 */
+.service-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.service-item {
+  width: 330rpx;
+  background: #F8F8F8;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.service-item image {
+  width: 100%;
+  height: 200rpx;
+}
+
+.service-info {
+  padding: 20rpx;
+}
+
+.service-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.service-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 15rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.service-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF69B4;
+}
+
+.duration {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 优惠活动 */
+.promotion-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.promotion-item {
+  display: flex;
+  background: #FFF5F8;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+}
+
+.promotion-item image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+.promotion-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.promotion-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #FF69B4;
+  margin-bottom: 10rpx;
+}
+
+.promotion-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 商家信息 */
+.merchant-info {
+  background: #FFF;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.merchant-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.merchant-address {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+}
+
+.merchant-address image {
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 10rpx;
+}
+
+.merchant-contact text {
+  font-size: 26rpx;
+  color: #FF69B4;
+}

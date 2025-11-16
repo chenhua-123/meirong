@@ -1,0 +1,77 @@
+<view class="container">
+  <!-- 轮播图 -->
+  <swiper class="banner" indicator-dots autoplay interval="3000" circular>
+    <swiper-item wx:for="{{banners}}" wx:key="index">
+      <image src="{{item}}" mode="aspectFill"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 快捷功能 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goBooking">
+      <image src="/images/booking.png"></image>
+      <text>预约服务</text>
+    </view>
+    <view class="action-item" bindtap="goQueue">
+      <image src="/images/queue-icon.png"></image>
+      <text>现场排队</text>
+    </view>
+    <view class="action-item" bindtap="goMyAppointments">
+      <image src="/images/appointment.png"></image>
+      <text>我的预约</text>
+    </view>
+    <view class="action-item" bindtap="goServices">
+      <image src="/images/service-icon.png"></image>
+      <text>全部服务</text>
+    </view>
+  </view>
+
+  <!-- 热门服务 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title">热门服务</text>
+      <text class="more" bindtap="goServices">查看全部 ></text>
+    </view>
+    <view class="service-list">
+      <view class="service-item" wx:for="{{services}}" wx:key="id" bindtap="goServiceDetail" data-id="{{item.id}}">
+        <image src="{{item.image_urls[0] || '/images/default-service.png'}}" mode="aspectFill"></image>
+        <view class="service-info">
+          <view class="service-name">{{item.name}}</view>
+          <view class="service-desc">{{item.description}}</view>
+          <view class="service-footer">
+            <text class="price">¥{{item.price}}</text>
+            <text class="duration">{{item.duration}}分钟</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠活动 -->
+  <view class="section" wx:if="{{promotions.length > 0}}">
+    <view class="section-title">
+      <text class="title">优惠活动</text>
+    </view>
+    <view class="promotion-list">
+      <view class="promotion-item" wx:for="{{promotions}}" wx:key="id">
+        <image src="{{item.image}}" mode="aspectFill"></image>
+        <view class="promotion-content">
+          <text class="promotion-title">{{item.title}}</text>
+          <text class="promotion-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商家信息 -->
+  <view class="merchant-info" wx:if="{{merchantInfo}}">
+    <view class="merchant-name">{{merchantInfo.name}}</view>
+    <view class="merchant-address">
+      <image src="/images/location.png"></image>
+      <text>{{merchantInfo.address}}</text>
+    </view>
+    <view class="merchant-contact">
+      <text bindtap="callPhone">📞 {{merchantInfo.contact_phone}}</text>
+    </view>
+  </view>
+</view>
